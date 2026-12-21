@@ -2,6 +2,12 @@
 
 *Del dokumenter? Nei, del en pint.*
 
+### 🍻 [Prøv SharePint på sharepint.no](https://sharepint.no)
+
+Gratis, uten reklame og uten noe å laste ned. Du trenger bare et navn. Drikkelekene med regler og spørsmål finner du på [sharepint.no/drikkeleker](https://sharepint.no/drikkeleker).
+
+[![SharePint: Del dokumenter? Nei, del en pint.](app/static/og-sharepint.png)](https://sharepint.no)
+
 En liten webapp for lønningspils, fredagspils, afterwork og andre kvelder. Hvem som helst i Norge kan lage sin egen **gruppe** og invitere de andre med en lenke. Hver gruppe har sitt eget sted på kartet og ser bare sitt eget innhold. Går gjengen ut fast, for eksempel hver fredag eller på lønningsdagen, kan den velge det, så settes neste kveld opp av seg selv. Appen kan brukes til å:
 
 - melde seg på neste kveld (kommer / kanskje / kan ikke)
