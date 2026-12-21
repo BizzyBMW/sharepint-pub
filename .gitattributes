@@ -1,0 +1,4 @@
+# Behold LF også på Windows, så filene fungerer i Docker på Linux
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

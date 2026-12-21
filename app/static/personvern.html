@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nb" data-brand="{{brand}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personvern – {{app}}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/static/favicon-{{brand}}.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap legal">
+  <p><a href="/">Til forsiden</a></p>
+  <h1>Personvern</h1>
+  <p class="lead">Du trenger bare et navn, og det kan godt være et kallenavn. Bare gruppen din ser det du gjør. Ingen reklame, ingen sporing og ingen salg av opplysninger.</p>
+
+  <h2>Hva lagres?</h2>
+  <ul>
+    <li>Navnet du velger, gruppene du er med i, det du gjør der (påmeldinger, hvilke datoer som passer deg, stemmer, steder og runder), og når kontoen sist ble brukt.</li>
+    <li>Omtrent hvor gruppen holder til, avrundet til rundt 100 meter.</li>
+    <li>Den offentlige nøkkelen, hvis du lager en passkey.</li>
+    <li>Bare nødvendige informasjonskapsler: innlogging ({{session}} dager etter siste bruk) og passkey (fem minutter).</li>
+    <li>På enheten din husker nettleseren også temaet du har valgt, og hvilken kveld du har lagt i kalenderen. Det sendes ikke til oss.</li>
+  </ul>
+  <p>Kvelder og runder slettes etter {{keep}}, og det samme gjør kontoer og grupper som ikke er brukt på like lenge. Grupper der bare én person er med, og kontoer som ikke er med i noen gruppe, slettes allerede etter {{solo}} dager uten bruk. Det du sletter selv, er borte med en gang, men kan ligge i sikkerhetskopier i inntil 15 dager. IP-adressen din lagres ikke i databasen. Den brukes bare en kort stund for å stoppe misbruk og slippe inn norske nettverk.</p>
+
+  <h2>Hvem ser det?</h2>
+  <ul>
+    <li>De i samme gruppe ser navnet ditt og det du gjør der.</li>
+    <li>Den som driver tjenesten, har teknisk tilgang til databasen.</li>
+    <li>Cloudflare frakter trafikken, og kartleverandøren ({{tiles}}) leverer kartbildene. Begge får IP-adressen din.</li>
+    <li>Velger du «Google Kalender» under «Legg i kalenderen», sendes navnet på gruppen, tidspunktet og stedet til Google.</li>
+  </ul>
+  <p>«Bruk min posisjon» brukes bare til det ene søket og lagres ikke.</p>
+
+  <h2>Rettighetene dine</h2>
+  <p>{{who}} er behandlingsansvarlig. Kontakt: {{contact}}. Opplysningene brukes for å levere tjenesten og holde den trygg (personvernforordningen artikkel 6 nr. 1 b og f).</p>
+  <p>Det meste ordner du selv: Under Gruppen i appen kan du endre navn, forlate en gruppe og slette kontoen. Vil du se hva som er lagret om deg, eller få det rettet, slettet eller utlevert, kan du skrive til oss. Du kan også be oss begrense eller slutte å bruke opplysningene. Er du ikke fornøyd med svaret, kan du klage til <a href="https://www.datatilsynet.no" rel="noopener noreferrer">Datatilsynet</a>.</p>
+</main>
+<script src="/static/kontakt.js"></script>
+</body>
+</html>

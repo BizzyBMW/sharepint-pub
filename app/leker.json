@@ -1,0 +1,381 @@
+{
+ "never": [
+  "sendt en melding til feil person",
+  "sovnet på bussen eller toget og våknet på feil sted",
+  "glemt navnet på noen midt i en samtale",
+  "ledd av en vits jeg ikke skjønte",
+  "sunget karaoke",
+  "låst meg ute",
+  "googlet meg selv",
+  "stjålet pommes frites fra tallerkenen til noen andre",
+  "grått av en tegnefilm",
+  "vært med på et videomøte i pysjbukse",
+  "trykket «svar alle» ved et uhell",
+  "lagt håndkleet på solsenga for å holde plass",
+  "gått til feil adresse på vei til en fest",
+  "spist kald pizza til frokost",
+  "sagt «vi må ta en kaffe snart» uten å mene det",
+  "vinket tilbake til noen som vinket til en annen",
+  "falt på glattisen mens mange så på",
+  "hatt genseren på vrangen en hel dag",
+  "kjøpt noe på Finn som jeg aldri har brukt",
+  "lest slutten av en bok først",
+  "lommeringt noen",
+  "kjørt en ekstra runde i rundkjøringen fordi jeg bommet på avkjøringen",
+  "glemt bursdagen til en god venn",
+  "sett en hel sesong av en serie på én dag",
+  "danset alene foran speilet",
+  "brukt mer enn en uke på å svare på en melding",
+  "stått lenge i feil kø",
+  "sagt «i like måte» da noen ønsket meg god tur",
+  "tatt en selfie med en kjendis",
+  "slått av vekkerklokka i søvne",
+  "brent meg på pizzaen fordi jeg ikke klarte å vente",
+  "spist noe som falt på gulvet",
+  "hoppet over tacofredag",
+  "løpt etter bussen uten å rekke den",
+  "snakket med en plante",
+  "late som jeg var på telefonen for å slippe å hilse på noen",
+  "mistet mobilen i do",
+  "skrytt av en film jeg aldri har sett",
+  "gått inn i en glassdør",
+  "jukset i Monopol"
+ ],
+ "likely": [
+  "bli kjent på TikTok",
+  "glemme jakka si igjen her i kveld",
+  "vinne Farmen",
+  "ta feil fly",
+  "holde en altfor lang tale i et bryllup",
+  "starte et band",
+  "adoptere fem katter",
+  "bli statsminister",
+  "gå hjem først i kveld",
+  "glemme sin egen bursdag",
+  "bli bestevenn med bartenderen",
+  "bestille noe ingen har hørt om fra menyen",
+  "komme for sent til sin egen fest",
+  "vinne i Lotto og miste lappen",
+  "starte en krangel om ananas på pizza",
+  "ringe mamma i kveld",
+  "være først på dansegulvet",
+  "gå til Preikestolen i sandaler",
+  "bli med på «Skal vi danse»",
+  "klare seg lengst alene i villmarka",
+  "bli influencer",
+  "skrive en bok om livet sitt",
+  "svare på jobbmail i ferien",
+  "glemme passet på vei til flyplassen",
+  "ha flest uleste meldinger",
+  "hoppe i fallskjerm",
+  "flytte til en øy i Lofoten",
+  "vinne en quiz om 90-tallsmusikk",
+  "si «bare én til» og faktisk mene det",
+  "spandere neste runde",
+  "le av sin egen vits før poenget",
+  "ha med matpakke på fest",
+  "bli venner med en fremmed på toget",
+  "ha en hemmelig YouTube-kanal"
+ ],
+ "truth": [
+  "Hva er det dummeste du har kjøpt?",
+  "Hvilken sang synger du i dusjen?",
+  "Hva er den rareste daten du har vært på?",
+  "Hva er det pinligste som har skjedd deg på jobb eller skole?",
+  "Hvem rundt bordet ville du tatt med til en øde øy, og hvorfor?",
+  "Hva er ditt mest unyttige talent?",
+  "Hva var ditt første inntrykk av personen til venstre for deg?",
+  "Hva er det siste du googlet?",
+  "Hvilken rar mat liker du?",
+  "Hvem var kjendisforelskelsen din som tenåring?",
+  "Hvis du kunne bytte liv med noen rundt bordet i en uke, hvem ville det vært?",
+  "Hva er den beste festen du har vært på?",
+  "Hvilken serie ser du på som du helst ikke vil innrømme?",
+  "Hva ville du gjort med en million kroner i morgen?",
+  "Hva er den verste gaven du har fått?",
+  "Hvilken rar vane har du som få vet om?",
+  "Hvilken jobb ville du hatt hvis lønna ikke betydde noe?",
+  "Hva er den beste unnskyldningen du har brukt for å komme for sent?",
+  "Hvilken app ville du slettet hvis du måtte?",
+  "Hva er ditt beste minne med noen rundt bordet?"
+ ],
+ "dare": [
+  "Snakk med en annen dialekt til det er din tur igjen.",
+  "Gi personen til høyre for deg et ærlig kompliment.",
+  "Lag en skål som rimer.",
+  "Imiter noen i gjengen. De andre gjetter hvem.",
+  "Syng refrenget av en sang som gjengen velger.",
+  "Snakk bare i spørsmål til det er din tur igjen.",
+  "Fortell en vits. Ler ingen, tar du en slurk.",
+  "Hold en takketale som om du nettopp vant en Spellemann.",
+  "Beskriv kvelden så langt som en værmelding.",
+  "Ta ti knebøy.",
+  "Bytt plass med noen rundt bordet.",
+  "Lag en reklame på femten sekunder for noe som står på bordet.",
+  "Gjett fargen på sokkene til personen til venstre. Bommer du, tar du en slurk.",
+  "Kommenter det som skjer rundt bordet som en sportskommentator i tretti sekunder.",
+  "Finn på et nytt kallenavn til alle rundt bordet.",
+  "Si «skål» på fem forskjellige språk.",
+  "Vis din beste robotdans i ti sekunder.",
+  "Fortell hvordan dere møttes, men som et eventyr.",
+  "Hent vann til hele bordet.",
+  "Les opp den siste emojien du sendte, og forklar hvorfor."
+ ],
+ "five": [
+  "norske fjell",
+  "ting man tar med på hytta",
+  "gule frukter",
+  "NRK-serier",
+  "dyr med horn",
+  "norske artister",
+  "typer ost",
+  "ting som ligger i kjøleskapet ditt nå",
+  "byer som begynner på B",
+  "fotballag",
+  "ting man kan ha på pizza",
+  "ord som rimer på «skål»",
+  "grunner til å komme for sent",
+  "Disney-figurer",
+  "ting man ikke sier på første date",
+  "sjokoladeplater",
+  "ting du kan gjøre med en banan",
+  "norske retter",
+  "ting som er røde",
+  "superhelter",
+  "land i Afrika",
+  "bilmerker",
+  "yrker som begynner på L",
+  "ting man finner på et bad",
+  "julesanger",
+  "brettspill",
+  "grønnsaker",
+  "verktøy",
+  "ting som lager lyd om natten",
+  "kjente nordmenn",
+  "ting man tar med på stranda",
+  "øvelser i vinter-OL",
+  "sanger med ABBA",
+  "ting som er runde",
+  "ting man finner i en veske",
+  "hunderaser"
+ ],
+ "spin": [
+  "tar en slurk",
+  "velger neste sang",
+  "forteller en historie fra barndommen",
+  "skåler for noen rundt bordet og sier hvorfor",
+  "velger hvem som tar en slurk",
+  "svarer på ett spørsmål fra hver av de andre",
+  "bestemmer temaet for neste skål",
+  "henter vann til bordet",
+  "finner på en ny regel",
+  "gir alle rundt bordet et kompliment",
+  "imiterer en kjendis til de andre gjetter hvem",
+  "velger neste lek"
+ ],
+ "dice": [
+  null,
+  "Du tar en slurk.",
+  "Personen til venstre for deg tar en slurk.",
+  "Personen til høyre for deg tar en slurk.",
+  "Lag en regel som gjelder resten av kvelden. Den som bryter den, tar en slurk.",
+  "Fortell noe ingen rundt bordet vet om deg, eller ta en slurk.",
+  "Skål! Alle tar en slurk."
+ ],
+ "cards": {
+  "A": [
+   "Skål",
+   "Alle skåler og tar en slurk."
+  ],
+  "2": [
+   "Du",
+   "Pek på noen som tar en slurk."
+  ],
+  "3": [
+   "Meg",
+   "Du tar en slurk selv."
+  ],
+  "4": [
+   "Hånden på bordet",
+   "Alle legger en hånd flatt på bordet. Sistemann tar en slurk."
+  ],
+  "5": [
+   "Tommelmester",
+   "Helt til neste femmer: Når du legger tommelen på bordkanten, skal alle gjøre det samme. Sistemann tar en slurk."
+  ],
+  "6": [
+   "Himmelen",
+   "Alle peker mot taket. Sistemann tar en slurk."
+  ],
+  "7": [
+   "Kategori",
+   "Velg en kategori, for eksempel bilmerker. Gå rundt bordet. Den som står fast eller gjentar noe, tar en slurk."
+  ],
+  "8": [
+   "Kompis",
+   "Velg en kompis. Hver gang du tar en slurk, gjør kompisen det samme, helt til neste åtter."
+  ],
+  "9": [
+   "Rim",
+   "Si et ord. Gå rundt bordet og rim på det. Den som står fast, tar en slurk."
+  ],
+  "10": [
+   "Jeg har aldri",
+   "Alle holder opp tre fingre. Gå rundt bordet med «Jeg har aldri». Den som først har tre fingre nede, tar en slurk."
+  ],
+  "J": [
+   "Ny regel",
+   "Lag en regel som gjelder resten av spillet, for eksempel at ingen får si «ja»."
+  ],
+  "Q": [
+   "Spørsmålsmester",
+   "Helt til neste dame: Den som svarer på et spørsmål fra deg, tar en slurk."
+  ]
+ },
+ "slurk": "En slurk kan være av hva som helst. Vann og brus teller like mye, ingen må drikke, og alle kan stå over.",
+ "games": [
+  {
+   "id": "aldri",
+   "emoji": "🙈",
+   "name": "Jeg har aldri",
+   "how": "Les opp kortet. Alle som har gjort det, tar en slurk.",
+   "slug": "jeg-har-aldri",
+   "title": "Jeg har aldri: regler og {n} spørsmål",
+   "lead": "En klassiker der dere blir bedre kjent. Én leser opp, og alle som har gjort det, tar en slurk.",
+   "rules": [
+    "Én leser opp et kort som begynner med «Jeg har aldri …».",
+    "Alle som har gjort det, tar en slurk. Vil du fortelle historien bak, er det bare å sette i gang.",
+    "Send telefonen videre. Nestemann leser opp neste kort."
+   ],
+   "lists": [
+    [
+     "{n} spørsmål til Jeg har aldri",
+     "Jeg har aldri …",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "mest",
+   "emoji": "👉",
+   "name": "Hvem er mest sannsynlig",
+   "how": "Les opp, tell til tre, og alle peker på én. Den som får flest fingre på seg, tar en slurk.",
+   "slug": "hvem-er-mest-sannsynlig",
+   "title": "Hvem er mest sannsynlig til: regler og {n} spørsmål",
+   "lead": "Alle peker på den de tror passer best. Den som får flest fingre på seg, tar en slurk.",
+   "rules": [
+    "Les opp spørsmålet: «Hvem er mest sannsynlig til å …»",
+    "Tell til tre. Alle peker samtidig på den de tror passer best.",
+    "Den som får flest fingre på seg, tar en slurk. Står det likt, tar alle med flest en slurk."
+   ],
+   "lists": [
+    [
+     "{n} spørsmål til Hvem er mest sannsynlig",
+     "Hvem er mest sannsynlig til å …",
+     "likely"
+    ]
+   ]
+  },
+  {
+   "id": "terning",
+   "emoji": "🎲",
+   "name": "Terningen",
+   "how": "Kast terningen og gjør det den sier.",
+   "slug": "terningleken",
+   "title": "Terningleken: regler for hvert kast",
+   "lead": "Kast terningen og gjør det den sier. Lett å forklare og fin å starte kvelden med.",
+   "rules": [
+    "Kast en vanlig terning, eller bruk terningen her på siden.",
+    "Gjør det tallet sier. Se tabellen under.",
+    "Send terningen videre til nestemann."
+   ],
+   "table": "dice"
+  },
+  {
+   "id": "kort",
+   "emoji": "🃏",
+   "name": "Kortstokken",
+   "how": "Trekk et kort og følg regelen. Den som trekker den fjerde kongen, spanderer neste runde.",
+   "slug": "kortleken",
+   "title": "Kortleken (Ring of Fire): regler for hvert kort",
+   "lead": "Trekk et kort og følg regelen for kortet. Den som trekker den fjerde kongen, spanderer neste runde. Leken er også kjent som Ring of Fire og Kings Cup.",
+   "rules": [
+    "Legg kortstokken med baksiden opp midt på bordet, eller trekk kort her på siden.",
+    "Den som trekker, følger regelen for kortet. Se tabellen under.",
+    "De tre første kongene: Du bestemmer en skål, og alle tar en slurk.",
+    "Den som trekker den fjerde kongen, spanderer neste runde."
+   ],
+   "table": "cards"
+  },
+  {
+   "id": "sannhet",
+   "emoji": "🎭",
+   "name": "Sannhet eller utfordring",
+   "how": "Velg selv. Vil du ikke svare eller gjøre utfordringen, tar du en slurk i stedet.",
+   "slug": "sannhet-eller-utfordring",
+   "title": "Sannhet eller utfordring: {n} spørsmål og utfordringer",
+   "lead": "Velg selv om du vil svare ærlig eller ta en utfordring. Leken kalles også sannhet eller konsekvens.",
+   "rules": [
+    "Den som har tur, velger sannhet eller utfordring.",
+    "Les opp et spørsmål eller en utfordring.",
+    "Vil du ikke svare eller gjøre utfordringen, tar du en slurk i stedet.",
+    "Send telefonen videre."
+   ],
+   "lists": [
+    [
+     "{n} sannhetsspørsmål",
+     "Sannhet",
+     "truth"
+    ],
+    [
+     "{n} utfordringer",
+     "Utfordring",
+     "dare"
+    ]
+   ]
+  },
+  {
+   "id": "fem",
+   "emoji": "⏱️",
+   "name": "Fem sekunder",
+   "how": "Les opp oppgaven og trykk «Start». Klarer du ikke å nevne tre ting før tiden er ute, tar du en slurk.",
+   "slug": "fem-sekunder",
+   "title": "Fem sekunder: regler og {n} oppgaver",
+   "lead": "Nevn tre ting på fem sekunder. Det høres lett ut, helt til klokka går.",
+   "rules": [
+    "Les opp oppgaven, for eksempel «Nevn tre norske fjell».",
+    "Start klokka. Den som har tur, har fem sekunder på seg.",
+    "Klarer du ikke å nevne tre ting før tiden er ute, tar du en slurk."
+   ],
+   "lists": [
+    [
+     "{n} oppgaver",
+     "Nevn tre …",
+     "five"
+    ]
+   ]
+  },
+  {
+   "id": "flaska",
+   "emoji": "🍾",
+   "name": "Snurr flaska",
+   "how": "Flaska velger en i gjengen. Bruk forslaget, eller la gjengen bestemme hva personen skal gjøre.",
+   "slug": "snurr-flaska",
+   "title": "Snurr flaska: regler og {n} forslag",
+   "lead": "Flaska velger en i gjengen. Bruk et av forslagene, eller la gjengen bestemme.",
+   "rules": [
+    "Legg en flaske på bordet og snurr den. I appen snurrer flaska mellom navnene i gruppen.",
+    "Den flaska peker på, gjør et av forslagene under, eller det gjengen bestemmer.",
+    "Den som ble valgt, snurrer neste gang."
+   ],
+   "lists": [
+    [
+     "{n} forslag",
+     "Den som blir valgt, …",
+     "spin"
+    ]
+   ],
+   "play": false
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharePint</title>
+<meta name="description" content="SharePint – fredagspils med gjengen. Del dokumenter? Nei, del en pint.">
+<!--seo-->
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Innlogging / registrering -->
+<section id="auth" class="auth" hidden>
+  <svg class="stamp" viewBox="0 0 200 200" role="img" data-ta="stampAria" aria-label="Stempel: Lønningspils certified, 100 % uoffisielt">
+    <defs>
+      <path id="stampArcTop" d="M 37,100 A 63,63 0 0 1 163,100"/>
+      <path id="stampArcBottom" d="M 22,100 A 78,78 0 0 0 178,100"/>
+    </defs>
+    <circle class="ring" cx="100" cy="100" r="95"/>
+    <circle class="line" cx="100" cy="100" r="86"/>
+    <circle class="line" cx="100" cy="100" r="55"/>
+    <text class="arc"><textPath href="#stampArcTop" startOffset="50%" text-anchor="middle" data-t="stampTop">LØNNINGSPILS</textPath></text>
+    <text class="arc sm"><textPath href="#stampArcBottom" startOffset="50%" text-anchor="middle">★ 100 % UOFFISIELT ★</textPath></text>
+    <rect class="band" x="7" y="80" width="186" height="40" rx="4"/>
+    <text class="mid" x="100" y="109" text-anchor="middle">CERTIFIED</text>
+  </svg>
+  <div class="authcard">
+    <div class="brandswitch" role="group" aria-label="Tema"><button type="button" data-brand="sharepint" aria-pressed="false">SharePint</button><button type="button" data-brand="lonningssaft" aria-pressed="false">Lønningssaft</button></div>
+    <h1 data-t="name">SharePint</h1>
+    <p class="tag" data-t="tagline">Del dokumenter? Nei, del en pint.</p>
+
+    <!-- Forsiden -->
+    <div data-view="home">
+      <p class="lead" data-t="about">En liten app for lønningspils, afterwork og andre kvelder ute med gjengen.</p>
+      <p class="totals" id="totals" hidden></p>
+      <p id="homeNote" hidden></p>
+      <button type="button" class="primary" data-go="/start">Lag en gruppe</button>
+      <button type="button" data-go="/bli-med">Bli med i en gruppe</button>
+      <p class="small muted" id="homeHint">Gratis. Du trenger bare et navn, verken e-post eller passord.</p>
+      <p class="loginrow" id="homeLogin">Vært med før? <button type="button" class="linkbtn" data-login>Logg inn med passkey</button></p>
+      <p class="loginrow" id="homeOut" hidden><button type="button" class="linkbtn" data-logout>Logg ut</button><button type="button" class="linkbtn" data-delete>Slett kontoen</button></p>
+    </div>
+
+    <!-- Lag en gruppe -->
+    <form data-view="start" id="startForm" hidden>
+      <h2 tabindex="-1">Lag en gruppe</h2>
+      <p>Etterpå får du en lenke du kan sende til de andre.</p>
+      <label for="startName">Navnet ditt</label>
+      <input id="startName" maxlength="30" autocomplete="nickname" required aria-describedby="startNameHint">
+      <p class="small muted" id="startNameHint">Vises for de andre i gruppen. Fornavn eller kallenavn holder.</p>
+      <label for="startGang">Navn på gruppen</label>
+      <input id="startGang" maxlength="40" autocomplete="off" required placeholder="For eksempel Fredagsgjengen">
+      <label for="startArea">Hvor holder dere til?</label>
+      <div class="areabox"><input id="startArea" maxlength="60" autocomplete="off" required placeholder="By, tettsted eller bydel" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="startAreaList" aria-describedby="startAreaHint"><ul id="startAreaList" role="listbox" aria-label="Forslag til steder" hidden></ul></div>
+      <p class="small muted" id="startAreaHint">Kartet åpner seg her, så dere finner steder i nærheten.</p>
+      <label class="check" for="startFixed"><input type="checkbox" id="startFixed"> <span>Vi går ut fast, for eksempel hver fredag</span></label>
+      <div class="rhythm" id="startRhythmBox" hidden>
+        <label for="startRhythm">Hvor ofte går dere ut?</label>
+        <select id="startRhythm"><option value="monthly">Én gang i måneden, på lønningsdagen</option><option value="weekly">Hver fredag</option></select>
+        <div class="payday" id="startPaydayRow"><label for="startPayday">Lønna kommer den</label><input id="startPayday" type="number" inputmode="numeric" min="1" max="28" value="20"><span class="small muted">Faller dagen i en helg, blir det fredagen før.</span></div>
+      </div>
+      <p class="small muted">Alt kan endres senere, og dere kan flytte hver enkelt kveld.</p>
+      <button type="submit" class="primary">Lag gruppen</button>
+      <button type="button" data-go="/">Tilbake</button>
+    </form>
+
+    <!-- Lim inn en invitasjon -->
+    <form data-view="invite" id="inviteForm" hidden>
+      <h2 tabindex="-1">Bli med i en gruppe</h2>
+      <p>Har du fått en lenke, er det bare å trykke på den. Du kan også lime den inn her.</p>
+      <label for="inviteLink">Invitasjonslenke</label>
+      <input id="inviteLink" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" required>
+      <p class="small muted">Har du ikke fått noen? Be en i gruppen trykke «Kopier invitasjonslenke» og sende den til deg.</p>
+      <button type="submit" class="primary">Fortsett</button>
+      <button type="button" data-go="/">Tilbake</button>
+    </form>
+
+    <!-- Bli med -->
+    <form data-view="join" id="joinForm" hidden>
+      <h2 tabindex="-1" id="joinH"></h2>
+      <p id="joinIntro"></p>
+      <p id="joinWebview" hidden>Det ser ut som du har åpnet lenken inne i en annen app. Åpne den heller i Safari, Chrome eller en annen vanlig nettleser, så husker den deg til neste gang.</p>
+      <label for="joinName">Navnet ditt</label>
+      <input id="joinName" maxlength="30" autocomplete="nickname" required aria-describedby="joinNameHint">
+      <p class="small muted" id="joinNameHint">Vises for de andre i gruppen. Fornavn eller kallenavn holder, og du kan endre det senere.</p>
+      <button type="submit" class="primary">Bli med</button>
+      <p class="small muted" id="joinHint">Du trenger verken passord eller e-post. Nettleseren husker deg på denne enheten.</p>
+      <p class="loginrow" id="joinLogin">Vært med før? <button type="button" class="linkbtn" data-login>Logg inn med passkey</button></p>
+    </form>
+
+    <!-- Ny enhet -->
+    <form data-view="device" id="deviceForm" hidden>
+      <h2 tabindex="-1">Legg til denne enheten</h2>
+      <p>Lag en passkey her, så kan du logge inn fra denne enheten også. Du bruker fingeravtrykk, ansikt eller PIN, akkurat som når du låser den opp.</p>
+      <button type="submit" class="primary">Lag passkey på denne enheten</button>
+    </form>
+
+    <!-- Noe stemmer ikke med lenken -->
+    <div data-view="stop" hidden>
+      <h2 tabindex="-1" id="stopH"></h2>
+      <p id="stopText"></p>
+      <button type="button" data-go="/">Til forsiden</button>
+    </div>
+
+    <p class="err" id="authErr" role="alert"></p>
+    <ul class="feats" id="feats" hidden>
+      <li>Meld deg på med ett trykk, og se hvem som kommer.</li>
+      <li>Stem på hvor dere skal, eller la terningen velge et sted i nærheten.</li>
+      <li data-t="featGames">Ta fram drikkeleker og spill når kvelden er i gang.</li>
+      <li data-t="featLedger">Før pilsregnskap over hvem som har spandert, og se hvem som står for tur.</li>
+      <li>Bare gruppen din ser det dere gjør. Ingen reklame, ingen sporing og ingen app å installere.</li>
+    </ul>
+    <!-- Slik fungerer det: fire korte steg for nye besøkende. Svarene på spørsmålene er lukket til noen åpner dem,
+         men står i siden, så søkemotorene leser dem også. -->
+    <section class="howto" id="how" hidden>
+      <h2>Slik fungerer det</h2>
+      <ol class="steps">
+        <li><b>Lag en gruppe</b> <span>For jobben, vennegjengen eller laget. Send lenken til de andre.</span></li>
+        <li><b>Sett en dato</b> <span data-t="howDate">Fast fredagspils, lønningspils eller afterwork. Alle svarer med ett trykk.</span></li>
+        <li><b>Finn et sted</b> <span data-t="howPlace">Stem på puben, eller la terningen velge en bar i nærheten.</span></li>
+        <li><b>Hold styr på rundene</b> <span data-t="howLedger">Se hvem som står for tur til å spandere, og ta fram drikkeleker.</span></li>
+      </ol>
+      <div class="faq">
+        <details><summary>Koster det noe?</summary><p>Nei. Det er gratis, uten reklame og uten sporing.</p></details>
+        <details><summary>Må alle laste ned en app?</summary><p>Nei. Den virker i nettleseren på mobil og PC. Det holder å trykke på invitasjonslenken, og ingen trenger passord.</p></details>
+        <details><summary>Hva om vi ikke vet hvilken dag?</summary><p>Foreslå flere datoer, så trykker alle på dagene som passer. Når dere er enige, velger dere den beste, og de som sa at den passer, blir meldt på.</p></details>
+        <details><summary>Passer det for jobben?</summary><p data-t="faqWork">Ja. Den er laget for lønningspils og afterwork med kollegaer. Vil dere ikke ha øl i sentrum, kan hver enkelt bytte til Lønningssaft øverst.</p></details>
+      </div>
+    </section>
+    <footer class="authfoot">
+      <!--about-->
+      <p><!--lekelenke--><a href="/personvern">Personvern</a></p>
+    </footer>
+    <noscript><p>Appen trenger JavaScript for å virke.</p></noscript>
+  </div>
+</section>
+
+<!-- Selve appen -->
+<div id="app" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <div class="top"><h1 data-t="name">SharePint</h1><span class="who"><span id="whoami"></span><div class="brandswitch" role="group" aria-label="Tema"><button type="button" data-brand="sharepint" aria-pressed="false">SharePint</button><button type="button" data-brand="lonningssaft" aria-pressed="false">Lønningssaft</button></div></span></div>
+        <p class="tag" data-t="tagline">Del dokumenter? Nei, del en pint.</p>
+        <div class="gangrow"><label for="gangPick">Gruppe</label><select id="gangPick"></select></div>
+        <div class="label" data-t="next">Neste pils</div>
+        <div class="when" id="when" title="Trykk for å endre dato"></div>
+        <div class="whenrow" id="whenRow">
+          <span class="calwrap"><span id="evDate" aria-hidden="true"></span><input type="date" id="evPick" aria-label="Dato. Trykk for å velge i kalender"></span>
+          <input id="evTime" class="t" inputmode="numeric" placeholder="tt:mm" maxlength="5" autocomplete="off" aria-label="Klokkeslett (tt:mm)">
+        </div>
+        <!-- Datoforslag er valgfritt: lenken under er alt som vises før noen bruker det -->
+        <span class="calwrap linkpick" id="datesStart" hidden><span aria-hidden="true">Usikker på dagen? Foreslå flere datoer</span><input type="date" class="datepick" aria-label="Usikker på dagen? Foreslå flere datoer"></span>
+        <div class="dates" id="dates" hidden>
+          <p class="small" id="datesHint"></p>
+          <ul class="datelist" id="dateList"></ul>
+          <span class="calwrap addpick" id="dateAdd"><span aria-hidden="true">+ Legg til en dato</span><input type="date" class="datepick" aria-label="Legg til en dato"></span>
+        </div>
+        <div class="rsvp" id="rsvp">
+          <button type="button" data-v="ja" aria-pressed="false">Jeg kommer</button>
+          <button type="button" data-v="kanskje" aria-pressed="false">Kanskje</button>
+          <button type="button" data-v="nei" aria-pressed="false">Kan ikke</button>
+        </div>
+        <div class="heroacts">
+          <button type="button" class="sharebtn" id="shareBtn">Del med gjengen</button>
+          <!-- Vises når du har sagt at du kommer, og dagen er bestemt -->
+          <button type="button" class="calbtn" id="calBtn" hidden>Legg i kalenderen</button>
+        </div>
+      </div>
+      <div class="glass">
+        <svg viewBox="0 0 200 290" role="img" data-ta="glassAria" aria-label="Ølglass som fylles etter antall påmeldte">
+          <defs>
+            <clipPath id="cup"><path d="M30 20 L170 20 L152 270 Q150 280 140 280 L60 280 Q50 280 48 270 Z"/></clipPath>
+            <linearGradient id="beer" x1="0" x2="1"><stop offset="0" stop-color="#e09a00"/><stop offset=".5" stop-color="#f6b80c"/><stop offset="1" stop-color="#d88a00"/></linearGradient>
+            <linearGradient id="saft" x1="0" x2="1"><stop offset="0" stop-color="#a3123f"/><stop offset=".5" stop-color="#e2245e"/><stop offset="1" stop-color="#9c0f3a"/></linearGradient>
+          </defs>
+          <g clip-path="url(#cup)">
+            <rect x="0" y="0" width="200" height="290" fill="#fffdf6" opacity=".35"/>
+            <rect id="beerRect" class="beer" x="0" y="280" width="200" height="0" fill="url(#beer)"/>
+            <g id="foam"></g>
+            <g id="bubbles"></g>
+          </g>
+          <path d="M30 20 L170 20 L152 270 Q150 280 140 280 L60 280 Q50 280 48 270 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M46 40 L58 250" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sider"><div class="wrap">
+    <a href="#kvelden" data-tab="kvelden" aria-current="page">Kvelden</a>
+    <a href="#regnskap" data-tab="regnskap" data-t="ledgerH">Pilsregnskap</a>
+    <a href="#gruppen" data-tab="gruppen">Gruppen</a>
+    <a href="#admin" data-tab="admin" id="adminTab" hidden>Admin</a>
+  </div></nav>
+
+  <main>
+    <div class="wrap grid">
+      <section class="full banner" id="aloneBanner" data-pane="kvelden" hidden>
+        <div><h2>Inviter de andre</h2><p>Foreløpig er det bare du som er med. Send lenken til de andre, så er de inne på ti sekunder.</p></div>
+        <button type="button" class="primary" data-invite>Kopier invitasjonslenke</button>
+      </section>
+      <section class="full banner" id="pkBanner" data-pane="kvelden" hidden>
+        <div><h2>Ikke mist gruppen din</h2><p>Du er vert, men kontoen finnes bare i denne nettleseren. Lag en passkey, så kommer du inn igjen på ny telefon eller om nettleserdata slettes.</p></div>
+        <div class="row"><button type="button" class="primary" data-passkey>Lag passkey</button><button type="button" id="pkLater">Ikke nå</button></div>
+      </section>
+
+      <section data-pane="kvelden">
+        <h2>Hvem kommer?</h2>
+        <div class="people" id="people"></div>
+        <p class="muted" id="rsvpSum"></p>
+      </section>
+
+      <section data-pane="kvelden">
+        <h2>Hvor går vi?</h2>
+        <p class="muted" id="placeHint">En stemme per person. Trykk igjen for å angre.</p>
+        <div class="places" id="places"></div>
+        <form class="row" id="placeForm">
+          <input id="placeName" placeholder="Foreslå et sted med navn" maxlength="60" aria-label="Nytt sted">
+          <button type="submit">Legg til</button>
+          <button type="button" id="randomPlace" title="Foreslår et tilfeldig sted i nærheten">Tilfeldig sted</button>
+        </form>
+      </section>
+
+      <section class="full" data-pane="kvelden">
+        <h2 data-t="mapH">Finn steder i nærheten</h2>
+        <p class="muted" id="mapIntro"></p>
+        <div class="row maptools">
+          <button type="button" id="searchHere">Søk her på kartet</button>
+          <button type="button" id="locateMe">Bruk min posisjon</button>
+          <button type="button" id="backHome">Tilbake til utgangspunktet</button>
+        </div>
+        <p class="small muted">Nettleseren spør før den bruker posisjonen din, og den brukes bare til dette søket.</p>
+        <div class="mapwrap">
+          <div id="map" data-ta="mapAria" aria-label="Kart over steder i nærheten"></div>
+          <ol class="barlist" id="barList"></ol>
+        </div>
+        <p class="small muted">Kartdata © OpenStreetMap-bidragsytere. Åpningstider og navn kan være utdatert.</p>
+      </section>
+
+      <section class="full" data-pane="kvelden">
+        <h2>Etter kvelden</h2>
+        <p class="muted" id="endHint"></p>
+        <button type="button" class="endbtn" id="endBtn">Avslutt kvelden og planlegg neste</button>
+      </section>
+
+      <section class="full" data-pane="regnskap">
+        <h2 data-t="ledgerH">Pilsregnskap</h2>
+        <p class="muted">Hvem har spandert hva, og hvem står for tur.</p>
+        <div class="tally">
+          <div>
+            <div class="turn" id="turn"></div>
+            <form class="logform" id="logForm">
+              <select id="logWho" aria-label="Hvem spanderte"></select>
+              <input id="logN" type="number" min="1" max="30" value="1" data-ta="unitAria" aria-label="Antall pils">
+              <button type="submit">Logg runde</button>
+            </form>
+            <ul class="log" id="log"></ul>
+          </div>
+          <table class="ledger">
+            <thead><tr><th>Navn</th><th class="n" data-t="spent">Pils spandert</th><th class="n">Kvelder</th><th>Per kveld</th></tr></thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="full" data-pane="regnskap">
+        <h2 data-t="gamesH">Drikkeleker og spill</h2>
+        <p class="muted">Send telefonen rundt bordet. En slurk kan være av hva som helst, og vann og brus teller like mye. Ingen må drikke, og alle kan stå over.</p>
+        <div id="games"></div>
+      </section>
+
+      <section class="full" data-pane="regnskap">
+        <h2>Tidligere kvelder</h2>
+        <div class="hist" id="hist"></div>
+        <p class="small muted" id="keepHint"></p>
+      </section>
+
+      <section data-pane="gruppen" hidden>
+        <h2>Hvem er med?</h2>
+        <p class="muted" id="memberSum"></p>
+        <ul class="members" id="members"></ul>
+      </section>
+
+      <section data-pane="gruppen" hidden>
+        <h2>Invitasjon</h2>
+        <p id="inviteText"></p>
+        <div class="row">
+          <button type="button" class="primary" id="inviteBtn" data-invite>Kopier invitasjonslenke</button>
+          <button type="button" id="inviteNew" hidden>Lag ny lenke</button>
+          <button type="button" id="inviteToggle" hidden></button>
+        </div>
+        <p class="small muted" id="inviteOut"></p>
+        <p class="small muted" id="inviteHostHint" hidden>Er lenken kommet på avveie? Lag en ny, så slutter den gamle å virke. De som er med, merker ingenting.</p>
+      </section>
+
+      <section class="full" data-pane="gruppen" hidden>
+        <h2>Om gruppen</h2>
+        <p id="gangInfo"></p>
+        <form class="settings" id="setForm" hidden>
+          <label for="setName">Navn på gruppen</label>
+          <input id="setName" maxlength="40" autocomplete="off" required>
+          <label for="setArea">Hvor holder dere til?</label>
+          <div class="areabox"><input id="setArea" maxlength="60" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="setAreaList"><ul id="setAreaList" role="listbox" aria-label="Forslag til steder" hidden></ul></div>
+          <label class="check" for="setFixed"><input type="checkbox" id="setFixed"> <span>Vi går ut fast, for eksempel hver fredag</span></label>
+          <div class="rhythm" id="setRhythmBox" hidden>
+            <label for="setRhythm">Hvor ofte går dere ut?</label>
+            <select id="setRhythm"><option value="monthly">Én gang i måneden, på lønningsdagen</option><option value="weekly">Hver fredag</option></select>
+            <div class="payday" id="setPaydayRow"><label for="setPayday">Lønna kommer den</label><input id="setPayday" type="number" inputmode="numeric" min="1" max="28" value="20"><span class="small muted">Faller dagen i en helg, blir det fredagen før.</span></div>
+            <p class="small muted">Ny rytme gjelder fra neste gang en kveld avsluttes. Kvelden som står nå, flytter dere selv.</p>
+          </div>
+          <div class="row"><button type="submit" class="primary">Lagre</button></div>
+        </form>
+        <div class="row leave">
+          <button type="button" id="leaveBtn">Forlat gruppen</button>
+          <button type="button" class="danger" id="dropBtn" hidden>Slett gruppen</button>
+        </div>
+      </section>
+
+      <section class="full" data-pane="admin" hidden>
+        <h2>Oversikt</h2>
+        <p class="muted">Bare du og andre administratorer ser denne siden. Den viser tall og hvilke grupper som finnes, ikke hva de gjør eller hvem som er med.</p>
+        <dl class="stats" id="adminStats"></dl>
+      </section>
+
+      <section class="full" data-pane="admin" hidden>
+        <h2>Grupper</h2>
+        <p class="muted">De 200 nyeste. Sletter du en gruppe, forsvinner alt innholdet. Det kan ikke angres.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Navn</th><th>Sted</th><th class="n">Medlemmer</th><th>Startet</th><th>Sist brukt</th><th></th></tr></thead>
+            <tbody id="adminGangs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Kontoen ligger under Gruppen, så Kvelden bare handler om kvelden -->
+      <section class="full account" data-pane="gruppen" hidden>
+        <h2>Kontoen din</h2>
+        <form class="row" id="nameForm">
+          <input id="myName" maxlength="30" autocomplete="nickname" required aria-label="Navnet ditt" aria-describedby="nameHint">
+          <button type="submit">Endre navn</button>
+        </form>
+        <p class="small muted" id="nameHint">Navnet vises for de andre i gruppen. Endrer du det, endres det også i regnskapet og historikken her, men ikke i andre grupper du er med i.</p>
+        <p id="pkHint"></p>
+        <div class="row">
+          <button type="button" class="primary" id="pkBtn" data-passkey hidden>Lag passkey</button>
+          <button type="button" id="deviceBtn">Legg til en annen enhet</button>
+          <button type="button" data-logout>Logg ut</button>
+          <button type="button" class="danger" data-delete>Slett kontoen</button>
+        </div>
+        <p class="small muted" id="deviceOut"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap small muted"><span data-t="footer">SharePint er en pilsapp for gjengen, ikke Microsoft SharePoint. Her skriver du aldri inn passord.</span> <a href="/personvern">Personvern</a></footer>
+</div>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgText">
+  <div><p id="dlgText"></p><div class="row"><button type="button" class="primary" id="dlgOk">Ja</button><button type="button" id="dlgNo">Avbryt</button></div></div>
+</div>
+<div class="dlg" id="shareDlg" hidden role="dialog" aria-modal="true" aria-labelledby="shareH">
+  <div>
+    <h2 id="shareH">Del kvelden</h2>
+    <p class="muted">Lim teksten inn i Slack, Teams, Discord eller en melding.</p>
+    <p class="sharetext" id="shareText"></p>
+    <label class="check" id="shareInviteRow"><input type="checkbox" id="shareInvite"> <span>Ta med invitasjonen, slik at de som ikke er med ennå, kan bli med rett fra lenken</span></label>
+    <p class="small muted" id="shareInviteHint">Alle som får lenken med invitasjon, kan bli med. Del den bare der du vil ha folk med.</p>
+    <div class="row">
+      <button type="button" class="primary" id="shareCopy">Kopier tekst</button>
+      <button type="button" id="shareGo" hidden>Del …</button>
+      <button type="button" id="shareNew">Ny tekst</button>
+      <button type="button" id="shareClose">Lukk</button>
+    </div>
+  </div>
+</div>
+<div class="dlg" id="calDlg" hidden role="dialog" aria-modal="true" aria-labelledby="calH">
+  <div>
+    <h2 id="calH">Legg i kalenderen</h2>
+    <p class="calsum"><b id="calWhen"></b><span id="calWhere"></span></p>
+    <div class="calopts" id="calOpts">
+      <a class="btn primary" id="calIcs" href="#">Apple, Outlook og andre</a>
+      <a class="btn" id="calGoogle" href="#" target="_blank" rel="noopener noreferrer">Google Kalender</a>
+    </div>
+    <p class="small muted" id="calNote"></p>
+    <div class="row"><button type="button" id="calClose">Lukk</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<!--lekedata-->
+<script src="/static/leker.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

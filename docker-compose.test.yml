@@ -1,0 +1,22 @@
+# Lokal testversjon uten Caddy og TLS. Bare tilgjengelig fra denne maskinen.
+#   docker compose -f docker-compose.test.yml up -d --build
+#   http://localhost:8000
+name: sharepint-test
+services:
+  app:
+    build: ./app
+    environment:
+      DOMAIN: localhost
+      ORIGIN: http://localhost:8000
+      GEO_BLOCK: "false"
+      SOURCE_URL: https://github.com/BizzyBMW/sharepint-pub
+      DB_PATH: /data/sharepint.db
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [testdata:/data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  testdata:
