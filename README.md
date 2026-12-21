@@ -16,7 +16,7 @@ En liten webapp for lønningspils, fredagspils, afterwork og andre kvelder. Hvem
 
 Når 25 kvelder er gjennomført, viser forsiden også «Så langt: 31 grupper og 112 kvelder ute 🍻». En kveld teller når den avsluttes og minst to har sagt «Jeg kommer», og en gruppe teller etter sin første slike kveld. Tallene går bare opp, også når gamle kvelder og grupper slettes. `manage.py oversikt` viser hvor langt det er igjen. Grensen heter `TOTALS_FROM` i `app/main.py`.
 
-Nederst på forsiden står en linje om at tjenesten går på en liten maskin i en krok, med åpne kartdata; den kan endres eller skjules med `ABOUT_NOTE`. Setter du `SOURCE_URL`, får linjen en lenke til kildekoden, og med `DONATE_URL` en «Spander en kaffe»-lenke.
+Nederst på forsiden står en linje om at tjenesten går på en liten maskin i en krok, med åpne kartdata; den kan endres eller skjules med `ABOUT_NOTE`. Setter du `SOURCE_URL`, får linjen en lenke til kildekoden, og med `DONATE_URL` en «Spander en kaffe»-lenke. Ligger kildekoden på GitHub, får `/.well-known/security.txt` også GitHubs private skjema for sårbarheter som kontakt, og `SECURITY.md` som retningslinjer. Ligger den et annet sted, setter du kontakten med `SECURITY_CONTACT`. Fila er åpen også fra utlandet, og utløpsdatoen regnes ut på nytt hver gang, så den aldri går ut.
 
 ### Grupper og verter
 

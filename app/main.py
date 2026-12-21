@@ -143,6 +143,11 @@ if DONATE_URL and not DONATE_URL.startswith("https://"):
 SOURCE_URL = os.environ.get("SOURCE_URL", "").strip()   # valgfri lenke til kildekoden, vises nederst på forsiden
 if SOURCE_URL and not SOURCE_URL.startswith("https://"):
     raise SystemExit("SOURCE_URL må begynne med https://")
+# Hvor sikkerhetsfeil meldes, til /.well-known/security.txt. Ligger kildekoden på GitHub, brukes GitHubs private
+# skjema for sårbarheter, så ingen e-postadresse står i klartekst. Uten kontakt finnes ingen security.txt.
+SECURITY_CONTACT = os.environ.get("SECURITY_CONTACT", "").strip()
+if SECURITY_CONTACT and not SECURITY_CONTACT.startswith(("https://", "mailto:")):
+    raise SystemExit("SECURITY_CONTACT må begynne med https:// eller mailto:")
 SESSION_DAYS = 90
 MAX_AHEAD_DAYS = 365          # en kveld kan settes høyst ett år fram i tid
 # Kvelder, påmeldinger, stemmer og runder slettes når de er eldre enn dette.
@@ -579,12 +584,21 @@ BLOCKED_HTML = """<!DOCTYPE html><html lang="nb"><meta charset="utf-8"><meta nam
 <p>Bruker du iCloud Privat trafikkformidling på iPhone, iPad eller Mac og blir stoppet likevel, kan du slå den av for denne siden i Safari.</p></body></html>"""
 
 
+def security_links(source: str, contact: str = "") -> tuple[str, str]:
+    """Kontakt og retningslinjer til security.txt. Med kildekoden på GitHub: skjemaet for sårbarheter og SECURITY.md."""
+    github = source.rstrip("/") if source.startswith("https://github.com/") else ""
+    return (contact or (f"{github}/security/advisories/new" if github else ""),
+            f"{github}/blob/main/SECURITY.md" if github else "")
+
+
+SECURITY_CONTACT, SECURITY_POLICY = security_links(SOURCE_URL, SECURITY_CONTACT)
+SECURITY_TXT_PATH = "/.well-known/security.txt"
 # Lekene: tekstene appen bruker, og som lekesidene viser
 LEKER = lekesider.load(Path(__file__).parent / "leker.json")
 LEKE_PATHS = lekesider.paths(LEKER, BRAND)   # /drikkeleker og én side per lek
 # Åpent for alle, også utenfor Norge: forsiden, personvernsiden, lekesidene og det søkemotorer trenger for å lese dem.
 # Dette er faste sider uten data. Alt som leser eller skriver noe (/api/) er fortsatt bare for Norge.
-PUBLIC_PATHS = {"/", "/robots.txt", "/sitemap.xml", "/healthz", "/personvern", *LEKE_PATHS}
+PUBLIC_PATHS = {"/", "/robots.txt", "/sitemap.xml", "/healthz", "/personvern", SECURITY_TXT_PATH, *LEKE_PATHS}
 NOINDEX = {"X-Robots-Tag": "noindex"}
 MAX_BODY = 64 * 1024   # en passkey-registrering er noen få kB; alt annet er mye mindre
 
@@ -1825,6 +1839,25 @@ def robots():
 @app.get("/sitemap.xml")
 def sitemap():
     return Response(SITEMAP_XML, media_type="application/xml")
+
+
+def security_txt() -> Optional[str]:
+    """/.well-known/security.txt (RFC 9116): hvor sikkerhetsfeil meldes. Utløpsdatoen regnes ut ved hvert kall, så
+    fila aldri går ut på dato. Innholdet kommer fra innstillingene og er derfor alltid riktig."""
+    if not SECURITY_CONTACT:
+        return None
+    expires = (datetime.now(timezone.utc) + timedelta(days=364)).strftime("%Y-%m-%dT00:00:00Z")
+    lines = [f"Contact: {SECURITY_CONTACT}", f"Expires: {expires}"]
+    if SECURITY_POLICY:
+        lines.append(f"Policy: {SECURITY_POLICY}")
+    lines += ["Preferred-Languages: nb, en", f"Canonical: {ORIGIN}{SECURITY_TXT_PATH}"]
+    return "\n".join(lines) + "\n"
+
+
+@app.get(SECURITY_TXT_PATH)
+def security():
+    body = security_txt()
+    return PlainTextResponse(body) if body else HTMLResponse(INDEX_HTML, status_code=404, headers=NOINDEX)
 
 
 @app.get("/personvern")

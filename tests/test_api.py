@@ -651,5 +651,16 @@ r = anon.get("/drikkeleker/finnes-ikke"); assert r.status_code == 404 and r.head
 r = anon.get("/"); data = re.search(r'<script type="application/json" id="lekedata">(.*?)</script>', r.text)[1]
 assert json.loads(data)["never"] == leker["never"] and "<!--lekedata-->" not in r.text and '<a href="/drikkeleker">Drikkeleker</a> · ' in r.text
 assert "<" not in lekesider.data_script({**leker, "never": ["</script><b>"]}).split(">", 1)[1].rsplit("<", 1)[0]
+# security.txt: finnes bare med en kontakt, og er åpen også fra utlandet
+assert anon.get("/.well-known/security.txt").status_code == 404 and main.SECURITY_TXT_PATH in main.PUBLIC_PATHS
+assert main.security_links("https://github.com/x/y/") == ("https://github.com/x/y/security/advisories/new", "https://github.com/x/y/blob/main/SECURITY.md")
+assert main.security_links("https://gitlab.com/x/y") == ("", "") and main.security_links("https://gitlab.com/x/y", "mailto:a@b.no") == ("mailto:a@b.no", "")
+main.SECURITY_CONTACT, main.SECURITY_POLICY = main.security_links("https://github.com/x/y")
+r = anon.get("/.well-known/security.txt"); t = r.text
+assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain") and t.startswith("Contact: https://github.com/x/y/security/advisories/new\n")
+utlop = date.fromisoformat(re.search(r"^Expires: (\d{4}-\d\d-\d\d)T00:00:00Z$", t, re.M)[1])
+assert timedelta(days=300) < utlop - date.today() <= timedelta(days=365) and "mailto:" not in t   # aldri utløpt, aldri over ett år
+assert "Policy: https://github.com/x/y/blob/main/SECURITY.md\n" in t and "Canonical: http://localhost:8000/.well-known/security.txt\n" in t
+main.SECURITY_CONTACT = main.SECURITY_POLICY = ""
 print("SIDER OK")
 print("ALLE TESTER OK")
