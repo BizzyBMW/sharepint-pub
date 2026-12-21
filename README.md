@@ -31,7 +31,7 @@ Nederst på forsiden står en linje om at tjenesten går på en liten maskin i e
 - **Verten** er den som laget gruppen. Verten kan endre navn, sted og rytme, bytte eller stenge invitasjonslenken, fjerne medlemmer, steder og runder, gjøre andre til vert og slette gruppen. Fjernes et medlem, byttes lenken samtidig.
 - **Forlate:** Alle kan forlate en gruppe. Går den siste verten, overtar den som har vært med lengst. Går den siste i det hele tatt, slettes gruppen.
 - **Flere grupper:** Samme konto kan være med i opptil 20 grupper, med ulike navn. Man bytter øverst i appen.
-- **Slette kontoen:** «Kontoen din» under fanen Gruppen. Alt som hører til kontoen, forsvinner med en gang.
+- **Slette kontoen:** «Kontoen din» under fanen «Gruppe og konto». Alt som hører til kontoen, forsvinner med en gang.
 
 ### To temaer: SharePint eller Lønningssaft
 
