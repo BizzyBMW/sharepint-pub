@@ -309,6 +309,7 @@ app/static/          enkeltside (HTML, CSS, JS) og personvernside, med Leaflet o
 tests/test_api.py    tester for hele API-et
 .github/workflows/   kjører testene på GitHub
 LICENSE              MIT-lisensen
+SECURITY.md          slik melder du en sikkerhetsfeil
 ```
 
 ## Lisens
